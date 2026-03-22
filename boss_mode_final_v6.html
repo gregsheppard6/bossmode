@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f7f4ef; color: #1a1816; font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+  .page { max-width: 600px; margin: 0 auto; padding: 52px 40px 64px; }
+
+  .top-mark { display: flex; align-items: center; gap: 10px; margin-bottom: 44px; animation: fadeIn 0.4s ease both; }
+  .mark-line { width: 32px; height: 2px; background: #e85d00; }
+  .mark-text { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #e85d00; }
+
+  .opening { margin-bottom: 40px; animation: fadeIn 0.4s 0.08s ease both; }
+  .opening-name { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.88; color: #1a1816; letter-spacing: 0.01em; margin-bottom: 20px; }
+  .opening-name span { color: #e85d00; }
+  .opening-letter { font-size: 15px; font-weight: 300; color: #4a4744; line-height: 1.9; }
+  .opening-letter strong { color: #1a1816; font-weight: 500; }
+  .opening-letter em { font-style: italic; color: #6a6460; }
+
+  .rule { border: none; border-top: 1px solid #ddd9d2; margin: 36px 0; }
+
+  .section { margin-bottom: 36px; animation: fadeIn 0.4s 0.16s ease both; }
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #e85d00; margin-bottom: 14px; }
+  .section-text { font-size: 15px; font-weight: 300; color: #4a4744; line-height: 1.9; }
+  .section-text strong { color: #1a1816; font-weight: 500; }
+  .section-text em { font-style: italic; color: #6a6460; }
+
+  .logistics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .log-card { background: #efecea; border-radius: 10px; padding: 16px 18px; }
+  .log-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+  .log-title { font-size: 13px; font-weight: 500; color: #1a1816; margin-bottom: 3px; }
+  .log-desc { font-size: 12px; font-weight: 300; color: #7a7672; line-height: 1.55; }
+
+  .ideas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .idea-chip { background: #efecea; border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; }
+  .idea-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .idea-name { font-size: 13px; font-weight: 500; color: #1a1816; margin-bottom: 2px; }
+  .idea-note { font-size: 12px; font-weight: 300; color: #7a7672; line-height: 1.5; }
+
+  .phase-strip { display: flex; flex-direction: column; border: 1px solid #ddd9d2; border-radius: 12px; overflow: hidden; margin-top: 14px; }
+  .phase-row { display: flex; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid #eceae5; background: #faf9f7; }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-n { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: #e85d00; width: 18px; flex-shrink: 0; }
+  .phase-title { font-size: 13px; font-weight: 500; color: #1a1816; flex: 1; }
+  .phase-note { font-size: 12px; color: #9a9692; font-weight: 300; }
+  .timeline-note { margin-top: 12px; font-size: 13px; color: #7a7672; font-style: italic; text-align: center; }
+
+  .ai-tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .ai-tool { background: #efecea; border-radius: 10px; padding: 14px 16px; }
+  .ai-tool-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ai-tool-icon { font-size: 18px; }
+  .ai-tool-name { font-size: 13px; font-weight: 500; color: #1a1816; }
+  .ai-tool-use { font-size: 12px; font-weight: 300; color: #7a7672; line-height: 1.5; }
+  .ai-tool-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: #e85d0018; color: #e85d00; padding: 2px 7px; border-radius: 4px; margin-top: 6px; }
+
+  .meta-box { background: #fff8f3; border: 1px solid #e85d0033; border-radius: 14px; padding: 22px 24px; margin-top: 14px; }
+  .meta-box-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #e85d00; margin-bottom: 10px; }
+  .meta-box-text { font-size: 14px; font-weight: 300; color: #4a4744; line-height: 1.8; }
+  .meta-box-text strong { color: #1a1816; font-weight: 500; }
+
+  .dark-box { background: #1a1816; border-radius: 14px; padding: 28px; margin-bottom: 36px; }
+  .dark-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #e85d00; margin-bottom: 14px; }
+  .dark-text { font-size: 15px; font-weight: 300; color: #c8c4bc; line-height: 1.9; }
+  .dark-text strong { color: #f0ede6; font-weight: 500; }
+
+  .ask-list { display: flex; flex-direction: column; gap: 10px; }
+  .ask-item { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; font-weight: 300; color: #4a4744; line-height: 1.65; }
+  .ask-dot { width: 5px; height: 5px; border-radius: 50%; background: #e85d00; margin-top: 9px; flex-shrink: 0; }
+  .ask-item strong { color: #1a1816; font-weight: 500; }
+
+  .signoff { }
+  .signoff-text { font-size: 15px; font-weight: 300; color: #4a4744; line-height: 1.9; margin-bottom: 28px; }
+  .signoff-text strong { color: #1a1816; font-weight: 500; }
+
+  .sig-block { display: flex; flex-direction: column; gap: 4px; }
+  .sig { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: #1a1816; letter-spacing: 0.04em; line-height: 1; }
+  .sig-sub { font-size: 13px; font-weight: 300; color: #7a7672; font-style: italic; }
+  .sig-contact { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: #1a1816; background: #efecea; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+  .sig-contact:hover { background: #e8e3dc; }
+
+  .footer-rule { border: none; border-top: 1px solid #ddd9d2; margin-top: 44px; }
+  .footer-text { font-size: 11px; color: #bbb7b1; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 16px; text-align: center; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-mark">
+    <div class="mark-line"></div>
+    <div class="mark-text">A note from Ari's dad</div>
+  </div>
+
+  <div class="opening">
+    <div class="opening-name">BOSS<br><span>MODE.</span></div>
+    <div class="opening-letter">
+      Ari has been talking about starting a business for months. How can I make money? How can I work for the things I want instead of just asking for them? I love that he's thinking that way — and I'd bet some of your kids are too.<br><br>
+      So I decided to do something about it. <strong>I'm putting together a small group coaching program for Ari and a few of his close friends</strong> — structured weekend sessions where the kids actually build and launch a real business together before summer. I'm calling it <strong>Boss Mode.</strong><br><br>
+      I'd genuinely love for your kids to be part of it. And if any parents want to co-coach or get involved, I'd welcome that too.
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-label">Why I wanted to do this</div>
+    <div class="section-text">
+      I've been an entrepreneur most of my life and the honest truth is I wish I'd had a mentor when I was starting out — someone to help me think things through, challenge my ideas, and guide me without doing the work for me. I learned a lot the hard way, and while those lessons stuck, some of them didn't need to be as hard as they were.<br><br>
+      Seeing Ari develop this entrepreneurial spirit — the curiosity, the drive to earn things rather than just ask for them — I didn't want to just nod along and say "that's great." <strong>I wanted to actually do something with it.</strong> And the fact that he's asking at 12 makes this feel like exactly the right moment.<br><br>
+      <em>This program is the mentor I didn't have. Built for the kids who are already thinking like founders.</em>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-label">How sessions work</div>
+    <div class="section-text" style="margin-bottom:16px">
+      Before we lock anything in, <strong>we'll first figure out who's joining and find a time that works for everyone</strong> — Saturday or Sunday, we're flexible. Sessions run about <strong>1 to 2 hours</strong>, and on the days we meet at our home, the kids are absolutely welcome to hang out and play afterward. This should feel fun, not like a class.
+    </div>
+    <div class="logistics-grid">
+      <div class="log-card">
+        <span class="log-icon">📅</span>
+        <div class="log-title">Saturdays or Sundays</div>
+        <div class="log-desc">We'll coordinate once we know who's in. Flexible on the day.</div>
+      </div>
+      <div class="log-card">
+        <span class="log-icon">🏠</span>
+        <div class="log-title">In-person & Zoom</div>
+        <div class="log-desc">Some sessions at our home — stay and hang out after. Others on Zoom when needed.</div>
+      </div>
+      <div class="log-card">
+        <span class="log-icon">⏱️</span>
+        <div class="log-title">1 to 2 hours per session</div>
+        <div class="log-desc">Focused, structured, and done. No all-day commitments.</div>
+      </div>
+      <div class="log-card">
+        <span class="log-icon">☀️</span>
+        <div class="log-title">Summer launch goal</div>
+        <div class="log-desc">Plan locked by end of May. Business launches the moment school is out.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-label">The AI toolkit — built into every session</div>
+    <div class="section-text" style="margin-bottom:4px">
+      One of the most valuable things we'll teach is how to use AI tools the way real businesses do — not to skip the thinking, but to <strong>move faster, look more professional, and punch above their weight.</strong>
+    </div>
+    <div class="ai-tools-grid">
+      <div class="ai-tool">
+        <div class="ai-tool-header"><span class="ai-tool-icon">🧠</span><div class="ai-tool-name">Claude.ai</div></div>
+        <div class="ai-tool-use">Business planning, pitch prep, writing, and thinking through decisions.</div>
+        <div class="ai-tool-tag">Strategy & writing</div>
+      </div>
+      <div class="ai-tool">
+        <div class="ai-tool-header"><span class="ai-tool-icon">🎨</span><div class="ai-tool-name">Canva AI</div></div>
+        <div class="ai-tool-use">Logo design, flyers, social posts, and brand visuals — no design experience needed.</div>
+        <div class="ai-tool-tag">Brand & design</div>
+      </div>
+      <div class="ai-tool">
+        <div class="ai-tool-header"><span class="ai-tool-icon">✨</span><div class="ai-tool-name">ChatGPT</div></div>
+        <div class="ai-tool-use">Ad copy, email scripts, customer pitches, and social captions.</div>
+        <div class="ai-tool-tag">Copywriting</div>
+      </div>
+      <div class="ai-tool">
+        <div class="ai-tool-header"><span class="ai-tool-icon">🖼️</span><div class="ai-tool-name">Adobe Firefly</div></div>
+        <div class="ai-tool-use">Generate custom images for ads, flyers, and social content in seconds.</div>
+        <div class="ai-tool-tag">AI imagery</div>
+      </div>
+      <div class="ai-tool">
+        <div class="ai-tool-header"><span class="ai-tool-icon">📱</span><div class="ai-tool-name">Instagram & TikTok</div></div>
+        <div class="ai-tool-use">Build a real audience, promote the business, and learn what content actually works.</div>
+        <div class="ai-tool-tag">Social marketing</div>
+      </div>
+      <div class="ai-tool">
+        <div class="ai-tool-header"><span class="ai-tool-icon">📊</span><div class="ai-tool-name">Google Workspace</div></div>
+        <div class="ai-tool-use">Docs, Sheets, and Slides for tracking finances, proposals, and Board presentations.</div>
+        <div class="ai-tool-tag">Operations</div>
+      </div>
+    </div>
+
+    <div class="meta-box">
+      <div class="meta-box-label">By the way — this invite is proof</div>
+      <div class="meta-box-text">
+        This entire document — the layout, the writing, the structure — was built in <strong>about 10 minutes using Claude.ai.</strong> Not hours of design work. Not a hired agency. Just a clear idea and the right tool.<br><br>
+        <strong>That's exactly what we're going to teach the kids to do.</strong> Use AI to move fast, think clearly, and build things that look and feel professional — from day one.
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-label">The ideas on the table</div>
+    <div class="section-text" style="margin-bottom:14px">
+      The kids have already been throwing ideas around. Part of our early sessions will be <strong>evaluating these honestly</strong> — what's realistic, legal, and actually profitable for their age and abilities. Nothing is locked in yet. Learning how to pressure-test an idea is the first real lesson.
+    </div>
+    <div class="ideas-grid">
+      <div class="idea-chip"><div class="idea-icon">🧴</div><div><div class="idea-name">Reselling cologne & perfume</div><div class="idea-note">Buy discounted, resell at a margin</div></div></div>
+      <div class="idea-chip"><div class="idea-icon">👟</div><div><div class="idea-name">Selling designer brands</div><div class="idea-note">Clothing, shoes, accessories</div></div></div>
+      <div class="idea-chip"><div class="idea-icon">🌱</div><div><div class="idea-name">Lawn aeration service</div><div class="idea-note">Seasonal service for homeowners</div></div></div>
+      <div class="idea-chip"><div class="idea-icon">🪟</div><div><div class="idea-name">Window washing</div><div class="idea-note">Residential or commercial</div></div></div>
+      <div class="idea-chip"><div class="idea-icon">🗑️</div><div><div class="idea-name">Garbage can cleaning</div><div class="idea-note">Clean & deodorize bins</div></div></div>
+      <div class="idea-chip"><div class="idea-icon">💡</div><div><div class="idea-name">More ideas welcome</div><div class="idea-note">Nothing's off the table yet</div></div></div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section">
+    <div class="section-label">The plan from here to summer</div>
+    <div class="section-text" style="margin-bottom:0">
+      Spring sessions build the foundation. By end of May the kids will have a validated idea, a real plan, and startup funding approved — so they can <strong>launch the day school lets out.</strong>
+    </div>
+    <div class="phase-strip">
+      <div class="phase-row"><div class="phase-n">1</div><div class="phase-title">Evaluate & choose the idea</div><div class="phase-note">Weekend sessions · now</div></div>
+      <div class="phase-row"><div class="phase-n">2</div><div class="phase-title">Build the offer & pricing</div><div class="phase-note">Board presentation</div></div>
+      <div class="phase-row"><div class="phase-n">3</div><div class="phase-title">Brand it & plan the launch</div><div class="phase-note">Board presentation</div></div>
+      <div class="phase-row"><div class="phase-n">4</div><div class="phase-title">Request startup funding</div><div class="phase-note">Board votes · end of May</div></div>
+      <div class="phase-row"><div class="phase-n">5</div><div class="phase-title">Launch & find real customers</div><div class="phase-note">Summer execution</div></div>
+      <div class="phase-row"><div class="phase-n">6</div><div class="phase-title">Review results together</div><div class="phase-note">End of summer · Board presentation</div></div>
+    </div>
+    <div class="timeline-note">Spring sessions → plan locked end of May → launch in June</div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="dark-box">
+    <div class="dark-label">The one thing I want to be upfront about</div>
+    <div class="dark-text">
+      <strong>This program embraces failure.</strong> Not as something to fear — as something to learn from. The best lessons rarely come from the wins. They come from the moments things go sideways and you have to figure out why.<br><br>
+      If the business struggles, that's okay. If it doesn't work at all, that's still okay. <strong>What matters is that the kids own the experience</strong> — the decisions, the effort, and the outcome. I'll guide them and challenge them. But I won't protect them from the hard parts — because the hard parts are the point.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">What I'd love from you</div>
+    <div class="ask-list">
+      <div class="ask-item"><div class="ask-dot"></div><div><strong>Let us know if your kid is in</strong> — and whether Saturday or Sunday works better. We'll find a time that works for the group.</div></div>
+      <div class="ask-item"><div class="ask-dot"></div><div><strong>Show up as a Board member</strong> at key milestones — ask honest questions, challenge their thinking, and resist the urge to just cheer from the sidelines.</div></div>
+      <div class="ask-item"><div class="ask-dot"></div><div><strong>Be ready to fund your kid's share</strong> of startup costs once the idea is approved — small amounts, earned through the process first.</div></div>
+      <div class="ask-item"><div class="ask-dot"></div><div><strong>Let them own it.</strong> Don't solve their problems for them. The pressure is part of what makes this valuable.</div></div>
+      <div class="ask-item"><div class="ask-dot"></div><div><strong>Co-coach if you want.</strong> If you have a skill or background you'd love to bring into a session, the door is genuinely wide open.</div></div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="signoff">
+    <div class="signoff-text">
+      I wished I'd had a mentor when I was starting out. Ari is asking for exactly that at <strong>12 years old.</strong> That's not something I'm going to let pass by — and I'd love for your kids to be part of it too.<br><br>
+      No pressure at all if it's not the right fit. But if your kid is curious and ready to work for something, <strong>we'd love to have them with us.</strong> Feel free to call or text me anytime with questions.
+    </div>
+    <div class="sig-block">
+      <div class="sig">— [Your Name]</div>
+      <div class="sig-sub">Ari's dad &amp; Coach, Boss Mode</div>
+      <a class="sig-contact" href="tel:3126134082">📱 312-613-4082 &nbsp;·&nbsp; Call or text anytime</a>
+    </div>
+  </div>
+
+  <hr class="footer-rule">
+  <div class="footer-text">Boss Mode · Weekend Sessions · Real ideas. Real work. Real summer launch.</div>
+
+</div>
+</body>
+</html>
